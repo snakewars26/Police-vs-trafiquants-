@@ -103,7 +103,9 @@ button.go{text-transform:none;letter-spacing:0;font-size:15px;padding:13px}
 .flow{animation:flow 1s linear infinite}@keyframes flow{to{stroke-dashoffset:-14}}
 .pulse{animation:pu 1.4s ease-in-out infinite}@keyframes pu{50%{opacity:.3}}
 .zoom button{background:rgba(8,20,30,.85);color:#fff;border:1px solid #35586f;border-radius:10px}
-@media(prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}</style>
+@media(prefers-reduced-motion:reduce){.flow,.pulse{animation:none}}.layers button{background:#10222d!important;color:#fff!important;font-size:18px!important;font-weight:700!important;border:2px solid #35586f!important;opacity:1!important}.layers button.sel{background:#35d6c4!important;color:#04101a!important;border-color:#35d6c4!important}.layers button:disabled{background:#4a5a64!important;color:#e3eaee!important}
+</style>
+<style>.mapwrap .zoom{top:8px!important;bottom:auto!important;right:8px;flex-direction:row!important}</style>
 </head>
 <body>
 <div id="hdr"></div>
@@ -130,7 +132,7 @@ function net(){var v=S.cash-(S.base||0);ASSETS.forEach(function(a){if(S.as[a.k])
 function rank(){var n=net(),r=0;if(!(S.peak>=n))S.peak=n;RANKS.forEach(function(x,i){if(S.peak>=x.at)r=i});return r}
 var LADDER=[1,2,5,10,20,50,100,200,500,1000,2000];
 var QTY=[[.25,.5,1],[2,5,10],[20,50,100],[200,500,1000],[10,100,1000,10000,100000]];
-function sizes(){return QTY[rank()]}
+function sizes(){var r=rank();return r>0&&r<4?QTY[r-1].concat(QTY[r]):QTY[r]}
 function fk(x){return x.toLocaleString("fr-FR",{maximumFractionDigits:2})}
 function qtyTxt(){var r=rank();return r>=4?"min 10 kg, sans limite":"max "+(QTY[r][QTY[r].length-1]>=1000?"1 tonne":fk(QTY[r][QTY[r].length-1])+" kg")}
 function selQ(v){var q=Math.floor(parseFloat(String(v).replace(",",".")));if(!isFinite(q)||q<10||rank()<4){S.sel.q=null;render();return}q=Math.min(q,1e9);var P=S.sel.p===null?null:PRODS[S.sel.p];if(P)q=Math.min(q,Math.floor(S.cash/P.buy));S.sel.q=q>=10?q:null;S.sel.s=null;render()}
@@ -614,7 +616,7 @@ var ICONS={0:"M1-6a1.3 1.3 0 1 0 .1 0M0-3L-1 2-4 7M-1 2L2 4 3 7M0-2L4 1M0-2L-4 1
 7:"M-5-4Q-5-7 0-7T5-4V3H-5ZM-5-1H5M-3 3L-5 7M3 3L5 7",
 hq:"M-7 0L0-6 7 0M-5-1V6H5V-1",cop:"M0-7L6-4V1Q5 5 0 7Q-5 5-6 1V-4Z"};
 function ico(k,x,y,c,z){return'<g transform="translate('+x+' '+y+') scale('+z+')">'+ln(ICONS[k]||"M-4 0H4",c,1.5)+'</g>'}
-function label(x,y,t){var w=t.length*4.3+10;return rc(x-w/2,y,w,13,"rgba(6,16,24,.88)",6.5)+txt(x,y+9.2,t,8,'fill="#fff" font-weight="600"')}
+function label(x,y,t){var w=t.length*5.6+12;x=Math.max(w/2+2,Math.min(358-w/2,x));return rc(x-w/2,y,w,17,"#04101a",8.5)+txt(x,y+12.3,t,10.5,'fill="#fff" font-weight="700"')}
 function bloc(x,y,w,h,z){return rc(x+3,y+3,w,h,"#050c12",2)+rc(x,y,w,h,"#142431",2)+rc(x,y-z,w,h,"#203748",2)+rc(x+3,y-z+3,w-6,2,"#2c4a5f",1)}
 function cityBase(){var v=rc(-70,-70,500,450,"#0e1a24",0),x,y,i;
  for(x=-60;x<420;x+=40)for(y=-60;y<370;y+=36){var k=Math.abs(x*7+y*13)%11;
@@ -624,7 +626,7 @@ function cityBase(){var v=rc(-70,-70,500,450,"#0e1a24",0),x,y,i;
  var w="M-70 232C60 190 130 250 210 214S340 190 430 214";v+=ln(w,"#2b6f8f",31)+ln(w,"#103e5c",26)+ln(w,"#3b86a6",1,'stroke-dasharray="14 22" opacity=".6"');
  var R=["M-70 66H430","M-70 150H430","M180-70V380","M92-70V380","M270-70V380","M-70-27L430 337"];
  R.forEach(function(d){v+=ln(d,"#071119",12)});R.forEach(function(d){v+=ln(d,"#3a5266",8)});R.forEach(function(d){v+=ln(d,"#a9bccb",.7,'stroke-dasharray="5 6" opacity=".55"')});
- [["CENTRE",136,178],["LES DOCKS",335,199],["VIEILLE VILLE",40,199],["NORD",130,14]].forEach(function(q){v+=txt(q[1],q[2],q[0],8,'fill="#7f9cb3" font-weight="700" letter-spacing="2" opacity=".8"')});
+ [["CENTRE",136,178],["LES DOCKS",335,199],["VIEILLE VILLE",40,199],["NORD",130,14]].forEach(function(q){v+=txt(q[1],q[2],q[0],9.5,'fill="#a9c6dd" font-weight="700" letter-spacing="2" opacity=".8"')});
  return v}
 var TOWN={casino:[62,38],shop:[180,24],house:[298,42],law:[52,150],auto:[304,158],resto:[78,262],cop:[214,272]};
 function place(q){var k=q[0],c=q[4],own=S.side!=="police"&&(S.as[k]||S.biz[k]),sel=POI===k;
