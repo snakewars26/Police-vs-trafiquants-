@@ -590,7 +590,7 @@ var _tabs=tabsFor;
 tabsFor=function(){return _tabs().filter(function(t){return t[0]!=="map"&&t[0]!=="bq"&&t[0]!=="cl"}).map(function(t){return t[0]==="op"?["op","🗺️ Carte"]:t})};
 var _delivery=deliveryUI;
 deliveryUI=function(h){
- if(S.side!=="police"&&LAYER!=="rk"){var o=document.createElement("template");o.innerHTML=mapUI();var bk=o.content.querySelector('[onclick^="goTab(\'op"]');if(bk)bk.remove();return o.innerHTML}
+ if(S.side!=="police"&&LAYER!=="rk"){var o=document.createElement("template");o.innerHTML=mapUI();var bk=o.content.querySelector('[onclick^="goTab(\'op"]');if(bk)bk.remove();return (canTrade()?"":rescue())+o.innerHTML}
  var t=document.createElement("template");t.innerHTML=_delivery(h);
  var c=t.content,risk=null,n=2;
  [].slice.call(c.children).forEach(function(el){
@@ -643,7 +643,7 @@ function card(t,h){return'<div class="card"><h3>'+t+'</h3>'+h+'</div>'}
 function pay(c,msg){if(S.cash<c)return false;S.cash-=c;S.log.unshift(msg+" ("+money(c)+").");return true}
 function upg(k){var b=BIZ.filter(function(x){return x.k===k})[0],n=upOf(k);if(n>1||!S.biz[k]||!pay(b.c*.4*(n+1),"🔧 "+UPS[k][n]))return;S.up=S.up||{};S.up[k]=n+1;render()}
 function safeUp(){var n=S.safe||0;if(n>2||!pay([20000,100000,400000][n],"🔐 Coffre amélioré"))return;S.safe=n+1;render()}
-function bet(m){if(S.cash<m||BETS>=5)return;var w=Math.random()<.47;S.cash+=w?m:-m;BETS++;SPIN=(w?"🟢 Gagné : +":"🔴 Perdu : −")+money(m);render()}
+function bet(m){var B=betsLeft();if(S.cash<m||B<=0)return;S.bets={r:S.r,n:6-B};var w=Math.random()<.47;S.cash+=w?m:-m;SPIN=(w?"🟢 Gagné : +":"🔴 Perdu : −")+money(m);render()}
 function bizPart(k){var b=BIZ.filter(function(x){return x.k===k})[0],own=S.biz[k],n=upOf(k),h='<div>Blanchit '+money(capOf(b))+' par manche (frais 15 %).</div><div class="mut">Argent sale : '+money(S.dirty)+'</div>';
  if(!own)h+=shopBtn(b,"buyBiz");else h+=n<2?btn(UPS[k][n]+" (+50 %) pour "+money(b.c*.4*(n+1)),"upg('"+k+"')",S.cash<b.c*.4*(n+1)):'<div class="mut">Établissement au niveau maximum.</div>';
  return card(b.n+(own?" · niveau "+(n+1):""),h)}
@@ -652,7 +652,7 @@ function placePage(k,pt){var h='<button class="go" onclick="goTab(\'op\')">← R
  if(k==="resto"||k==="auto"||k==="casino"){
   if(k==="auto")ASSETS.forEach(function(a){if(a.k==="scoot"||a.k==="car")h+=card(a.n,'<div>'+a.d+'</div>'+shopBtn(a,"buy"))});
   h+=bizPart(k);
-  if(k==="casino"){h+=card("🎲 Roulette : rouge ou noir",'<div class="mut">47 % de chances de doubler ta mise. 5 mises par visite.</div>'+(SPIN?'<div><b>'+SPIN+'</b></div>':'')+[1000,10000,100000].map(function(m){return btn("Miser "+money(m),"bet("+m+")",S.cash<m||BETS>=5)}).join(""))}
+  if(k==="casino"){h+=card("🎲 Roulette : rouge ou noir",'<div class="mut">47 % de chances de doubler ta mise. 5 mises par manche.</div>'+(SPIN?'<div><b>'+SPIN+'</b></div>':'')+[1000,10000,100000].map(function(m){return btn("Miser "+money(m),"bet("+m+")",S.cash<m||betsLeft()<=0)}).join(""))}
   return h}
  if(k==="law"){var l=ASSETS.filter(function(x){return x.k==="law"})[0];return h+card("⚖️ Cabinet d'avocats",'<div>'+l.d+'</div>'+shopBtn(l,"buy"))}
  var a=ASSETS.filter(function(x){return x.k==="house"})[0],n=S.safe||0;
@@ -674,6 +674,12 @@ function clanCard(){if(rank()<1)return'<div class="note">Les clans apparaissent 
 
 var _hdr2=hdr;hdr=function(t){_hdr2(t);if(S&&S.side!=="police"&&rank()<1)[].forEach.call(document.querySelectorAll('[onclick="goTab(\'cl\')"]'),function(b){b.disabled=true;b.style.opacity=.4})};
 addEventListener("touchmove",function(e){if(e.touches.length>1&&e.target.closest&&e.target.closest("#city"))e.preventDefault()},{passive:false});
+
+function betsLeft(){return S.bets&&S.bets.r===S.r?5-S.bets.n:5}
+var _render=render;render=function(){
+ if(S){if(S.cash<0)S.cash=0;if(S.dirty>S.cash)S.dirty=S.cash;if(S.dirty<0)S.dirty=0;
+  if(!S.over&&S.side!=="police"&&!S.jail&&!canTrade()&&!owned())S.over=true}
+ _render()};
 render();
 </script>
 </body>
