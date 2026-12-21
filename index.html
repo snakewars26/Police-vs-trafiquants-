@@ -354,7 +354,7 @@ function render(){
       h+='</div>'+(rk>=2?'<button class="'+(S.sel.d?"sel":"")+'" onclick="S.sel.d=!S.sel.d;render()">🎭 Convoi leurre <span class="mut">100 000 $ · détourne une patrouille</span></button>':'')}
     h+='<!--S:go--><button class="go" '+(ready()?"":"disabled")+' onclick="play()">'+(pol?"Lancer l'opération":"Lancer la livraison"+(ready()?" · réussite estimée ~"+pct(estOK()):""))+'</button></div>';
     var pt={},sp=sec.split(/<!--S:(\w+)-->/);for(var q=1;q<sp.length;q+=2)pt[sp[q]]=sp[q+1];
-    var last=S.log[0]?'<div class="card last"><div class="log"><div>'+S.log[0]+'</div></div></div>':'',tl=tabsFor();
+    var last=S.log[0]?'<div class="card last"><div class="log">'+S.log.slice(0,3).map(function(l){return"<div>"+l+"</div>"}).join("")+'</div></div>':'',tl=tabsFor();
     if(!tl.some(function(t){return t[0]===TAB}))TAB="op";
     var bd;
     if(TAB==="op")bd=h0+last+deliveryUI(h);
