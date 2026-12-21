@@ -138,7 +138,7 @@ function qtyTxt(){var r=rank();return r>=4?"min 10 kg, sans limite":"max "+(QTY[
 function selQ(v){var q=Math.floor(parseFloat(String(v).replace(",",".")));if(!isFinite(q)||q<10||rank()<4){S.sel.q=null;render();return}q=Math.min(q,1e9);var P=S.sel.p===null?null:PRODS[S.sel.p];if(P)q=Math.min(q,Math.floor(S.cash/P.buy));S.sel.q=q>=10?q:null;S.sel.s=null;render()}
 function canTrade(){return PRODS.some(function(P){return P.rk<=rank()&&P.buy*sizes()[0]<=S.cash})}
 var SAVE_V=1;
-function fresh(side){return{v:SAVE_V,side:side,r:1,cash:(side==="police"?100000:START),base:(side==="police"?75000:0),kg:0,val:0,lost:0,as:{},rk:0,crew:0,guards:0,heat:0,dirty:0,biz:{},burn:0,ev:0,pb:800000,inf:[],used:{},plan:null,intel:[],sample:false,acted:false,cops:{},riv:[{n:"Les Faucons",p:4,a:1},{n:"Clan Moreau",p:4,a:1}],sel:{r:[],i:null,s:null,p:null},hist:[0,0,0,0,0,0,0,0],st:{liv:0,sais:0,rec:0,cl:0},ach:{},arms:{},pm:[0,0,0,0],wm:[0,0,0,0],arr:0,log:[],over:false}}
+function fresh(side){return{v:SAVE_V,side:side,r:1,cash:(side==="police"?100000:START),base:(side==="police"?75000:0),kg:0,val:0,lost:0,as:{},rk:0,crew:0,guards:0,heat:0,dirty:0,trace:0,biz:{},burn:0,ev:0,pb:800000,inf:[],used:{},plan:null,intel:[],sample:false,acted:false,cops:{},riv:[{n:"Les Faucons",p:4,a:1},{n:"Clan Moreau",p:4,a:1}],sel:{r:[],i:null,s:null,p:null},hist:[0,0,0,0,0,0,0,0],st:{liv:0,sais:0,rec:0,cl:0},ach:{},arms:{},pm:[0,0,0,0],wm:[0,0,0,0],arr:0,log:[],over:false}}
 function checkSave(o){
   if(!o||typeof o!=="object"||Array.isArray(o))return null;
   if(o.side!=="police"&&o.side!=="traf")return null;
@@ -166,7 +166,9 @@ function checkSave(o){
   o.rk=Math.max(0,Math.min(4,Math.round(o.rk)));
   o.v=SAVE_V;
   return o}
-function setTier(r){ROUTES=(S&&S.side==="police")?TIERS[r].r.slice(0,4):TIERS[r].r;INTER=(S&&S.side==="police")?TIERS[r].i.slice(0,3):TIERS[r].i}
+var AT0=RANKS.map(function(x){return x.at}),RISK0=RISK.slice();
+function reglages(){var g=S&&S.side==="police";RANKS.forEach(function(x,i){x.at=g?AT0[i]:[0,60000,250000,1000000,4000000][i]});RISK=g?RISK0:[.65,.9,1.15,1.3,1.35]}
+function setTier(r){reglages();ROUTES=(S&&S.side==="police")?TIERS[r].r.slice(0,4):TIERS[r].r;INTER=(S&&S.side==="police")?TIERS[r].i.slice(0,3):TIERS[r].i}
 function start(side){TAB="op";S=fresh(side);setTier(0);if(side==="police")mkplan();render()}
 function wpick(w){var t=w.reduce(function(a,b){return a+b},0),x=Math.random()*t;for(var i=0;i<w.length;i++){x-=w[i];if(x<=0)return i}return w.length-1}
 function selR(i){var max=S.side==="police"?2:1,a=S.sel.r,p=a.indexOf(i);if(p>=0)a.splice(p,1);else{if(a.length>=max)a.shift();a.push(i)}render()}
@@ -174,7 +176,7 @@ function selI(i){S.sel.i=i;render()}
 function selP(i){S.sel.p=i;S.sel.s=null;render()}
 function selS(i){S.sel.s=i;S.sel.q=null;render()}
 function buy(k){var a=ASSETS.filter(function(x){return x.k===k})[0];if(S.cash<a.c||S.as[k])return;S.cash-=a.c;S.as[k]=1;S.log.unshift("🛒 Achat : <b>"+a.n+"</b> pour "+money(a.c)+".");render()}
-function hire(k){var g=k==="g",c=g?40000:10000;if(rank()<(g?2:1)||S.cash<c)return;S.cash-=c;if(g)S.guards++;else S.crew++;S.log.unshift("🕴️ Recrutement : <b>"+(g?"garde du corps":"homme de main")+"</b> ("+money(c)+").");render()}
+function hire(k){var g=k==="g",c=g?25000:6000;if(rank()<(g?2:1)||S.cash<c)return;S.cash-=c;if(g)S.guards++;else S.crew++;S.log.unshift("🕴️ Recrutement : <b>"+(g?"garde du corps":"homme de main")+"</b> ("+money(c)+").");render()}
 function RF(i){return{1:.3,2:.8,3:1.25}[ROUTES[i].w]||1}
 function heatOf(i){return(S.hist&&S.hist[i])||0}
 function burnLvl(i){var h=heatOf(i);return h>=1.8?2:h>=.8?1:0}
@@ -183,15 +185,19 @@ function patW(){return ROUTES.map(function(r,k){return 1+r.w*.6+heatOf(k)*3.2})}
 function nPat(){return(1+(rank()>=4?1:0)+(S.heat>=60?1:0))*(ROUTES.length/4)}
 function pct(x){return Math.round(x*100)+" %"}
 function pickP(w,i,n){if(n<=0)return 0;var t=w.reduce(function(a,b){return a+b},0);if(t<=0)return 0;var p=w[i]/t;w.forEach(function(x,j){if(j!==i&&x>0){var w2=w.slice();w2[j]=0;p+=x/t*pickP(w2,i,n-1)}});return p}
-function roadRisk(i,raw){var w=patW(),n=nPat(),p=pickP(w,i,n);p+=(1-p)*Math.min(.3,.03*(S.crew+S.guards));
-  if(!raw){p*=1-(S.cops.comm?.7:S.cops.flic?.35:0);if(S.burn>0)p*=.75;if(S.as.car||S.as.scoot)p*=.8}return p*Math.min(1,RISK[rank()]*RFx(i))}
+function guet(){return Math.min(.55,1-Math.pow(.9,S.crew))}
+function escorte(){return Math.min(.55,1-Math.pow(.75,S.guards))}
+function exfil(){return Math.min(.55,1-Math.pow(.8,S.guards))}
+function roadRisk(i,raw){var w=patW(),n=nPat(),p=pickP(w,i,n);
+  if(!raw){p*=1-(S.cops.comm?.7:S.cops.flic?.35:0);if(S.burn>0)p*=.75;if(S.as.car||S.as.scoot)p*=.8;p*=1-guet()}return p*Math.min(1,RISK[rank()]*RFx(i))}
 function avgRoad(raw){var t=0;ROUTES.forEach(function(r,i){t+=roadRisk(i,raw)});return t/ROUTES.length}
 function protCard(){var L=[];
   if(S.burn>0)L.push("📱 Téléphones jetables : −25 % de barrages ("+S.burn+" manche"+(S.burn>1?"s":"")+" restante"+(S.burn>1?"s":"")+")");
   if(S.as.car||S.as.scoot)L.push("🚗 Véhicule rapide : −20 % de barrages");
   if(S.cops.comm)L.push("🕴️ Commissaire corrompu : −70 % de barrages");else if(S.cops.flic)L.push("👮 Policier corrompu : −35 % de barrages");
   if(S.as.house)L.push("🏠 Villa : −20 % de livraisons surveillées");
-  if(S.crew+S.guards)L.push("🐀 Équipe : +"+Math.min(30,3*(S.crew+S.guards))+" % de risque de balance (max 30 %)");
+  if(S.crew)L.push("👀 Guetteurs : −"+pct(guet())+" de barrages");
+  if(S.guards)L.push("🛡️ Gardes : "+pct(escorte())+" de repousser une attaque, "+pct(exfil())+" d'éviter l'arrestation");
   if(S.heat>=60)L.push("🔥 Chaleur "+S.heat+" : une patrouille de plus");
   return '<div style="margin-top:6px">'+(L.length?L.join("<br>"):"🛡️ Aucune protection active.")+'<br><b>🚔 Risque de barrage moyen : '+pct(avgRoad())+'</b> (sans protections : '+pct(avgRoad(true))+')</div>'}
 var CLANS=[
@@ -267,7 +273,7 @@ function mapUI(){var pol=S.side==="police",n=ROUTES.length,BC=["#2e9d5b","#e0a03
 function rivalRisk(r){if(rank()<1)return 0;var q=1;S.riv.forEach(function(v){if(v.p>0)q*=1-rivHit(v,r)});return 1-q}
 function watchRisk(i){return(S.as.house?.8:1)*.3*INTER[i].w*RISK[rank()]}
 function swSum(){return INTER.reduce(function(a,x){return a+x.w},0)}
-function estOK(){var s=S.sel;if(s.r.length!==1||s.i===null)return 0;return(1-roadRisk(s.r[0]))*(1-rivalRisk(s.r[0]))*(1-INTER[s.i].b)*(1-watchRisk(s.i))}
+function estOK(){var s=S.sel;if(s.r.length!==1||s.i===null)return 0;return(1-roadRisk(s.r[0]))*(1-rivalRisk(s.r[0])*(1-escorte()))*(1-INTER[s.i].b)*(1-watchRisk(s.i))}
 function owned(){return ASSETS.some(function(a){return S.as[a.k]})||BIZ.some(function(b){return S.biz[b.k]})}
 function sell(t,k){var o=(t==="a"?ASSETS:BIZ).filter(function(x){return x.k===k})[0],h=t==="a"?S.as:S.biz;if(!o||!h[k])return;delete h[k];var g=Math.round(o.c*.8);S.cash+=g;S.log.unshift("💸 Vente : <b>"+o.n+"</b> pour "+money(g)+".");snd("pay");if(!canTrade()&&!owned())S.over=true;render()}
 function rescue(){if(canTrade()||!owned())return"";var h='<div class="card"><h3>💸 Tu es à sec</h3><div class="mut">Impossible d\'acheter de la marchandise. Vends un bien (80 % de sa valeur) pour repartir.</div>';
@@ -283,7 +289,7 @@ function clash(){S.war=0;if(rank()<1)return;var T=[2,4,6,8,10][rank()];
   y.p=Math.max(0,y.p-d);x.p=Math.max(1,x.p-3);S.war=1;
   S.log.unshift("🔥 Guerre entre rivaux : <b>"+x.n+"</b> attaque <b>"+y.n+"</b> (−"+d+" de puissance). Ils sont occupés ailleurs ce tour.");
   if(y.p<=0){x.p=Math.min(100,x.p+10);y.rv=1;S.log.unshift("☠️ "+y.n+" est détruit par "+x.n+" : il prend son territoire.")}}
-var ARMS=[{k:"pist",n:"🔫 Pistolets",c:15000,rk:1,a:2,d:0,t:"+2 attaque"},{k:"gilet",n:"🦺 Gilets pare-balles",c:20000,rk:1,a:0,d:2,t:"+2 sécurité"},{k:"fusil",n:"🔫 Fusils d'assaut",c:90000,rk:2,a:4,d:1,t:"+4 attaque, +1 sécurité"},{k:"blind",n:"🚙 Véhicules blindés",c:300000,rk:3,a:1,d:5,t:"+1 attaque, +5 sécurité"},{k:"lourd",n:"💣 Armement lourd",c:600000,rk:3,a:7,d:2,t:"+7 attaque, +2 sécurité"}];
+var ARMS=[{k:"pist",n:"🔫 Pistolets",c:5000,rk:1,a:2,d:0,t:"+2 attaque"},{k:"gilet",n:"🦺 Gilets pare-balles",c:20000,rk:1,a:0,d:2,t:"+2 sécurité"},{k:"fusil",n:"🔫 Fusils d'assaut",c:90000,rk:2,a:4,d:1,t:"+4 attaque, +1 sécurité"},{k:"blind",n:"🚙 Véhicules blindés",c:300000,rk:3,a:1,d:5,t:"+1 attaque, +5 sécurité"},{k:"lourd",n:"💣 Armement lourd",c:600000,rk:3,a:7,d:2,t:"+7 attaque, +2 sécurité"}];
 function atkLvl(){var t=S.crew*2+S.guards;ARMS.forEach(function(a){if(S.arms&&S.arms[a.k])t+=a.a});return t}
 function secLvl(){var t=S.guards*2+S.crew;ARMS.forEach(function(a){if(S.arms&&S.arms[a.k])t+=a.d});return t}
 function rivTier(v){var p=v.p;return p<=10?{n:"✊ Sans arme",b:0}:p<=25?{n:"🔫 Pistolets",b:1}:p<=50?{n:"🔫 Fusils d'assaut",b:4}:p<=75?{n:"🚙 Véhicules blindés",b:8}:{n:"💣 Arsenal lourd",b:12}}
@@ -333,9 +339,10 @@ function inv(k){if(S.over)return;var C={dna:120000,fil:150000,eco:200000,inf:100
   if(k==="per"){if(Math.random()<.7){var q=Math.round(S.cash*.25);S.cash-=q;S.lost+=q;S.ev=Math.max(0,S.ev-20);S.pb+=Math.round(q*.1);S.log.unshift("🚔 Perquisition chez les trafiquants : <b class='good'>"+money(q)+" saisis</b>, mais des documents ont brûlé (−20 de preuves).")}else S.log.unshift("🚔 Perquisition : <b class='bad'>rien trouvé</b>, les avocats attaquent la procédure.")}
   render()}
 function buyBiz(k){var b=BIZ.filter(function(x){return x.k===k})[0];if(S.cash<b.c||S.biz[k])return;S.cash-=b.c;S.biz[k]=1;S.log.unshift("🏪 Achat : <b>"+b.n+"</b> ("+money(b.c)+") pour blanchir ton argent.");render()}
-function buyBurn(){if(rank()<1||S.cash<8000||S.burn>0)return;var b0=avgRoad();S.cash-=8000;S.burn=3;S.log.unshift("📱 Téléphones jetables achetés (8 000 $), actifs 3 manches : risque de barrage moyen "+pct(b0)+" → "+pct(avgRoad())+".");render()}
+function buyBurn(){if(S.cash<2000||S.burn>0)return;var b0=avgRoad();S.cash-=2000;S.burn=3;S.log.unshift("📱 Téléphones jetables achetés (2 000 $), actifs 3 manches : risque de barrage moyen "+pct(b0)+" → "+pct(avgRoad())+".");render()}
 function jail(val){
   if(Math.random()>=.4)return"";
+  if(S.side!=="police"&&Math.random()<exfil())return " 🛡️ Tes gardes t'exfiltrent : pas d'arrestation.";
   var pol=S.side==="police",bail=Math.max(5000,Math.round(val*.06*(S.as.law?.5:1)*Math.min(3,1+.2*S.arr)));
   S.arr++;S.heat=Math.min(100,S.heat+5);
   S.riv.forEach(function(v){if(v.p>0)v.p=Math.min(100,v.p+1)});
@@ -350,7 +357,7 @@ function serve(){if(!S.jail)return;S.jail=null;S.r++;S.heat=Math.max(0,S.heat-10
 var MUTE=false,AC;
 function snd(k){if(MUTE)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var f={win:[520,780],bad:[240,160],pay:[400,300]}[k]||[400],t=AC.currentTime;f.forEach(function(q,i){var o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=q;g.gain.setValueAtTime(.12,t+i*.14);g.gain.exponentialRampToValueAtTime(.001,t+i*.14+.13);o.connect(g);g.connect(AC.destination);o.start(t+i*.14);o.stop(t+i*.14+.14)});if(k==="bad"&&navigator.vibrate)navigator.vibrate(120)}catch(e){}}
 function save(){if(!S)return;try{if(S.over)localStorage.removeItem("pvt");else localStorage.setItem("pvt",JSON.stringify(S))}catch(e){}}
-function cont(){try{var o=checkSave(JSON.parse(localStorage.getItem("pvt")));if(o){S=o;var r=rank();setTier(r);if(S.side==="police"&&!S.plan)mkplan()}else{S=null;try{localStorage.removeItem("pvt")}catch(e){}}}catch(e){S=null;try{localStorage.removeItem("pvt")}catch(e2){}}render()}
+function cont(){try{var o=checkSave(JSON.parse(localStorage.getItem("pvt")));if(o){S=o;reglages();var r=rank();setTier(r);if(S.side==="police"&&!S.plan)mkplan()}else{S=null;try{localStorage.removeItem("pvt")}catch(e){}}}catch(e){S=null;try{localStorage.removeItem("pvt")}catch(e2){}}render()}
 function logAll(){return S.log.length?'<div class="card log"><h3>📜 Journal ('+Math.min(S.log.length,60)+' derniers événements)</h3>'+S.log.slice(0,60).map(function(l){return"<div>"+l+"</div>"}).join("")+'</div>':'<div class="card"><div class="mut">Rien à signaler pour l\'instant.</div></div>'}
 function logc(){return S.log.length?'<div class="card log">'+S.log.slice(0,6).map(function(l){return"<div>"+l+"</div>"}).join("")+'</div>':""}
 function seen(rel){if(Math.random()<rel)return(S.plan.dec&&Math.random()<.5)?S.plan.fake:S.plan.route;return wpick([1,1,1,1])}
@@ -369,22 +376,23 @@ function play(){
   }
   S.hist=S.hist.map(function(x){return x*.9});S.hist[route]+=1;S.rv=0;
   var P=PRODS[pi],R=ROUTES[route],I=INTER[inter],cost=kg*P.buy,line="Manche "+S.r+" : "+fk(kg)+" kg de "+P.n+" par "+R.n+" vers "+I.n+". ";
-  S.cash-=cost;var toll=(!G&&R.w===1)?Math.round(cost*.1):0;if(toll){S.cash-=toll;line+="🧭 Route discrète : "+money(toll)+" de frais. "}var half=cost*(S.as.law?.3:.6),sx=S.as.law?" (l'avocat limite la casse)":"";
+  S.cash-=cost;if(!G)S.dirty=Math.max(0,Math.min(S.dirty,S.cash));var toll=(!G&&R.w===1)?Math.round(cost*.1):0;if(toll){S.cash-=toll;line+="🧭 Route discrète : "+money(toll)+" de frais. "}var half=cost*(S.as.law?.3:.6),sx=S.as.law?" (l'avocat limite la casse)":"";
   if(!G){if(S.sel.d){S.cash-=100000;S.lost+=100000}
-    if(Math.random()<Math.min(.3,.03*(S.crew+S.guards))&&pat.indexOf(route)<0){pat.push(route);line+="🐀 Une balance a vendu ton convoi : barrage sur ta route ! "}
-    if(S.sel.d&&pat.indexOf(route)>=0&&Math.random()<.4){pat.splice(pat.indexOf(route),1);line+="🎭 Le convoi leurre a attiré une patrouille ailleurs. "}
+        if(S.sel.d&&pat.indexOf(route)>=0&&Math.random()<.4){pat.splice(pat.indexOf(route),1);line+="🎭 Le convoi leurre a attiré une patrouille ailleurs. "}
     if(S.burn>0&&pat.indexOf(route)>=0&&Math.random()<.25){pat.splice(pat.indexOf(route),1);line+="📱 Téléphones jetables : la fuite a été évitée. "}}
   if(!G&&pat.indexOf(route)>=0&&Math.random()<(S.cops.comm?.7:S.cops.flic?.35:0)){pat.splice(pat.indexOf(route),1);line+="🕴️ Ton contact t'a prévenu : le barrage s'est levé. "}
   var road=pat.indexOf(route)>=0,hj=null;if(road&&!G&&Math.random()>RISK[rank()]*RFx(route))road=false;
   if(!G&&rank()>=1)S.riv.forEach(function(v){if(!hj&&v.p>0&&Math.random()<rivHit(v,route))hj=v});
   if(road&&(S.as.car||S.as.scoot)&&Math.random()<.2){line+="🚗 Barrage semé ! ";road=false}
+  if(road&&!G&&Math.random()<guet()){line+="👀 Ton guetteur a repéré le barrage, détour ! ";road=false}
+  if(hj&&Math.random()<escorte()){line+="🛡️ Tes gardes ont repoussé "+hj.n+" ! ";hj=null}
   if(road){S.kg+=kg;S.val+=kg*P.st;S.cash+=cost-half;S.lost+=half;
     line+="<b class='"+(G?"good":"bad")+"'>Barrage : "+fk(kg)+" kg saisis (valeur rue "+money(kg*P.st)+"). Perte "+money(half)+sx+".</b>"+jail(kg*P.st)}
   else if(hj){S.lost+=cost*.7;S.cash+=cost*.3;line+="<b class='bad'>💥 "+hj.n+" attaque ton convoi : cargaison pillée, perte "+money(cost*.7)+" (tu récupères 30 %).</b>"}else if(Math.random()<I.b){S.lost+=cost;
     line+="<b class='"+(G?"good":"bad")+"'>"+I.n+" a trahi : marchandise volée, 0 $ reçu. Perte "+money(cost)+".</b>"}
   else if(watch===inter&&(G||Math.random()<RISK[rank()])&&!(S.as.house&&Math.random()<.2)){S.kg+=kg;S.val+=kg*P.st;S.cash+=cost-half;S.lost+=half;
     line+="<b class='"+(G?"good":"bad")+"'>Livraison surveillée : "+fk(kg)+" kg saisis chez "+I.n+" ! Perte "+money(half)+sx+".</b>"+jail(kg*P.st)}
-  else{var pay=kg*P.sell*I.m*1.2*(R.w===3&&!G?1.1:1)*(1+.1*Math.min(3,S.riv.filter(function(v){return v.p<=0&&!v.rv}).length));S.cash+=pay;S.dirty+=pay;S.rv=pay;
+  else{var pay=kg*P.sell*I.m*(G?1.2:0.95)*(R.w===3&&!G?1.1:1)*(1+.1*Math.min(3,S.riv.filter(function(v){return v.p<=0&&!v.rv}).length));S.cash+=pay;S.dirty+=pay;S.rv=pay;
     line+="<b class='"+(G?"bad":"good")+"'>Livré : "+money(pay)+" encaissés (bénéf. "+money(pay-cost)+").</b>"}
   if(!G&&burnLvl(route)===2)line+=" <span class='mut'>🔥 La route « "+R.n+" » est cramée : la police la connaît, change de chemin.</span>";else if(!G&&burnLvl(route)===1)line+=" <span class='mut'>👀 La route « "+R.n+" » commence à être repérée.</span>";
   if(!G&&S.rv>0){S.st.liv++;S.st.rec=Math.max(S.st.rec,S.rv)}if(S.kg>kg0)S.st.sais++;
@@ -392,14 +400,15 @@ function play(){
   if(G){aiBuy();var sz=S.kg>kg0;S.pm=S.pm.map(function(x){return x*.8});S.wm=S.wm.map(function(x){return x*.8});pat.forEach(function(i){S.pm[i]=(S.pm[i]||0)+1});if(watch>=0)S.wm[watch]=(S.wm[watch]||0)+1;if(sz){S.pm[route]=(S.pm[route]||0)+.5;S.wm[inter]=(S.wm[inter]||0)+.5}S.ev+=sz?4:1;S.sample=sz;if(sz)S.pb+=Math.round(kg*P.st*.1);
     S.pb+=70000+25000*rank()-S.inf.length*20000;S.used={};
     S.inf=S.inf.filter(function(f){if(Math.random()<.06+rank()*.03){S.log.unshift("⚠️ "+f.n+" a été démasqué et a disparu.");return false}return true})}
-  else{var up=S.guards*5000+S.crew*2000+(S.cops.flic?30000:0)+(S.cops.comm?100000:0);if(up){var pu=Math.min(up,Math.max(0,S.cash));S.cash-=pu;if(pu<up){if(S.guards>0)S.guards--;else if(S.crew>0)S.crew--;S.log.unshift("💼 Salaires impayés ("+money(up-pu)+" manquants) : un de tes hommes part.")}else S.log.unshift("💼 Salaires du réseau : -"+money(up)+".")}
-    S.riv.forEach(function(v){if(rank()>=1&&v.p>0&&Math.random()<.12*v.p/100*v.a*(1-S.guards*.25)*(S.war?.5:1)*rivSC()){var rs=Math.min(500000,Math.round(Math.max(0,S.cash)*.2));S.cash-=rs;S.lost+=rs;S.log.unshift("😱 "+v.n+" enlève un de tes proches : rançon "+money(rs)+".")}
+  else{var up=S.guards*2500+S.crew*1000+(S.cops.flic?30000:0)+(S.cops.comm?100000:0);if(up){var pu=Math.min(up,Math.max(0,S.cash));S.cash-=pu;if(pu<up){if(S.guards>0)S.guards--;else if(S.crew>0)S.crew--;S.log.unshift("💼 Salaires impayés ("+money(up-pu)+" manquants) : un de tes hommes part.")}else S.log.unshift("💼 Salaires du réseau : -"+money(up)+".")}
+    S.riv.forEach(function(v){if(rank()>=1&&v.p>0&&Math.random()<.12*v.p/100*v.a*Math.max(.45,Math.pow(.75,S.guards))*(S.war?.5:1)*rivSC()){var rs=Math.min(500000,Math.round(Math.max(0,S.cash)*.2));S.cash-=rs;S.lost+=rs;S.log.unshift("😱 "+v.n+" enlève un de tes proches : rançon "+money(rs)+".")}
       if(v.p>0)v.p=Math.min(100,v.p+1)});
     clash();S.heat=Math.max(0,S.heat-8-(S.cops.comm?15:0));S.acted=false;S.paid=false;
     ["flic","comm"].forEach(function(k){if(S.cops[k]&&S.heat>=60&&Math.random()<.25){delete S.cops[k];S.cash-=300000;S.lost+=300000;S.log.unshift("🚨 Scandale : ton contact dans la police est tombé. Avocats et amende : "+money(300000)+".")}})}
   var cap=0;BIZ.forEach(function(b){if(S.biz[b.k])cap+=capOf(b)});var lw=Math.min(S.dirty,cap);lw=Math.min(lw,Math.max(0,Math.floor(S.cash/.15)));
+  if(!G&&cap>lw&&S.trace>0){var lt=Math.min(S.trace,cap-lw,Math.max(0,Math.floor(S.cash/.15)-lw));if(lt>0){S.trace-=lt;S.cash-=Math.round(lt*.15);S.log.unshift("🧾 Traces effacées via tes commerces : "+money(lt)+" (frais "+money(lt*.15)+").")}}
   if(lw>0){S.dirty-=lw;S.cash-=Math.round(lw*.15);if(!G)S.log.unshift("🏪 Blanchiment : "+money(lw)+" lavés (frais "+money(lw*.15)+").")}
-  if(!G&&S.dirty>0&&Math.random()<Math.min(.4,S.dirty/6e6)){var fine=Math.min(Math.round(S.dirty*.2),Math.max(5000,Math.round((S.rv||0)*2)));S.cash-=fine;S.dirty-=fine;S.lost+=fine;S.heat+=15;S.log.unshift("🏦 Contrôle financier : argent sale repéré, gel et amende "+money(fine)+".")}
+  var sale=S.dirty+(S.trace||0);if(!G&&sale>0&&Math.random()<Math.min(.4,sale/6e6)){var fine=Math.min(Math.round(sale*.2),Math.max(5000,Math.round((S.rv||0)*2)),Math.max(0,Math.round(S.cash)));S.cash-=fine;var fd=Math.min(S.dirty,fine);S.dirty-=fd;S.trace=Math.max(0,S.trace-(fine-fd));S.lost+=fine;S.heat+=15;S.log.unshift("🏦 Contrôle financier : argent sale repéré, gel et amende "+money(fine)+".")}
   S.burn=Math.max(0,S.burn-1);
   var nr=rank();setTier(nr);if(nr>S.rk){S.rk=nr;S.hist=[0,0,0,0,0,0,0,0];S.log.unshift("⭐ Promotion : <b>"+RANKS[nr].n+"</b> ! "+UNL[nr])}
   S.sel={r:[],i:null,s:null,p:null};S.r++;
@@ -457,11 +466,11 @@ function render(){
   if(!S.over&&S.jail){var jb=S.jail.bail;h+=logc()+'<div class="card"><h2 style="margin:0 0 6px">🔒 En garde à vue</h2><div class="mut">Casier : '+S.arr+' arrestation'+(S.arr>1?'s':'')+' · chaque récidive fait grimper la caution.</div><br><button class="go" '+(S.cash<jb?"disabled":"")+' onclick="payBail()">💶 Payer la caution : '+money(jb)+'</button><button onclick="serve()">⛓️ Purger une manche en cellule<br><span class="mut">gratuit, mais tu perds un tour</span></button></div>';save();a.innerHTML=h;return}
   if(!S.over){var h0=(pol?"":rescue())+(!pol&&rk>=4?'<div class="card"><button class="go" onclick="retire()">👑 Prendre ma retraite de Parrain<br><span class="mut">termine la partie sur une victoire</span></button></div>':"");h="";
     if(!pol){h+='<!--S:shop--><div class="card"><h3>🛒 Boutique</h3>';ASSETS.filter(function(x){return x.k!=="scoot"&&x.k!=="car"}).forEach(function(x){h+='<button '+(S.as[x.k]||S.cash<x.c||x.rk>rk?"disabled":"")+' onclick="buy(\''+x.k+'\')">'+x.n+' — '+money(x.c)+'<br><span class="mut">'+x.d+(x.rk>rk?" · grade "+RANKS[x.rk].n:"")+'</span></button>'});h+='</div>'}
-    if(!pol){h+=armsCard();h+='<!--S:net--><div class="card"><h3>🕴️ Ton réseau</h3><div class="mut">🛡️ Gardes : '+S.guards+' · 🔫 Hommes de main : '+S.crew+' · salaires '+money(S.guards*5000+S.crew*2000+(S.cops.flic?30000:0)+(S.cops.comm?100000:0))+'/manche</div><div>🔥 Chaleur '+S.heat+'/100 <span class="mut">'+(S.heat>=60?"(police renforcée)":"")+'</span></div><div class="bar"><i style="width:'+Math.min(100,S.heat)+'%;background:var(--bad)"></i></div><div class="grid"><button '+(rk<2||S.cash<40000?"disabled":"")+' onclick="hire(\'g\')">🛡️ Garde du corps<br><span class="mut">40 000 $ · grade Lieutenant</span></button><button '+(rk<1||S.cash<10000?"disabled":"")+' onclick="hire(\'c\')">🔫 Homme de main<br><span class="mut">10 000 $ · grade Passeur</span></button></div></div><!--S:cl--><div class="card">';
+    if(!pol){h+=armsCard();h+='<!--S:net--><div class="card"><h3>🕴️ Ton réseau</h3><div class="mut">🛡️ Gardes : '+S.guards+' · 🔫 Hommes de main : '+S.crew+' · salaires '+money(S.guards*2500+S.crew*1000+(S.cops.flic?30000:0)+(S.cops.comm?100000:0))+'/manche</div><div>🔥 Chaleur '+S.heat+'/100 <span class="mut">'+(S.heat>=60?"(police renforcée)":"")+'</span></div><div class="bar"><i style="width:'+Math.min(100,S.heat)+'%;background:var(--bad)"></i></div><div class="grid"><button '+(rk<2||S.cash<25000?"disabled":"")+' onclick="hire(\'g\')">🛡️ Garde du corps<br><span class="mut">25 000 $ · repousse les attaques 25 %, évite l\'arrestation 20 % · grade Lieutenant</span></button><button '+(rk<1||S.cash<6000?"disabled":"")+' onclick="hire(\'c\')">🔫 Homme de main<br><span class="mut">6 000 $ · guetteur : −10 % de barrages en plus (max 55 %) · grade Passeur</span></button></div></div><!--S:cl--><div class="card">';
     if(rk>=1)S.riv.map(function(v,i){return i}).sort(function(a,b){var x=S.riv[a],y=S.riv[b];return((y.p>0)-(x.p>0))||(y.p-x.p)}).forEach(function(i){var v=S.riv[i];h+='<h3>'+(v.p>0?clanInfo(v).i+' '+v.n+' · puissance '+v.p+' · '+rivTier(v).n+' (niv. '+rivLvl(v)+')':'☠️ '+v.n+(v.rv?' · détruit par son rival':' · éliminé par toi (+10 % sur tes ventes)')+' · un nouveau clan arrive bientôt')+'</h3>'+(v.p>0&&clanInfo(v).d?'<div class="mut">'+clanInfo(v).d+'</div>':'');
       if(v.p>0)h+='<div class="bar"><i style="width:'+v.p+'%;background:var(--bad)"></i></div><div class="grid">'+[["raid","🚚 Attaquer son convoi",money(raidCost())+" · Passeur"],["rep","⚔️ Représailles","20 k · Passeur"],["kid","🎯 Kidnapping","60 k · Lieutenant"],["hit","💀 Contrat","150 k · Chef"]].map(function(x){return'<button '+(S.acted||rk<{raid:1,rep:1,kid:2,hit:3}[x[0]]||S.cash<(x[0]==="raid"?raidCost():{rep:2e4,kid:6e4,hit:15e4}[x[0]])?"disabled":"")+' onclick="act(\''+x[0]+'\','+i+')">'+x[1]+'<br><span class="mut">'+x[2]+' · ~'+pct(actProb(x[0],v))+' de réussite</span></button>'}).join("")+'</div>'});
     h+='<div class="mut">Une action par manche. La violence fait monter la chaleur. 🗺️ '+S.riv.filter(function(v){return v.p>0}).length+' clans actifs sur '+S.riv.length+' : quand un clan tombe, un nouveau débarque quelques manches plus tard.</div></div>'}
-    if(!pol){h+='<!--S:biz--><div class="card"><h3>🛒 Boutique</h3>'+'<button '+(S.burn>0||rk<1||S.cash<8e3?"disabled":"")+' onclick="buyBurn()">📱 Téléphones jetables'+(S.burn>0?" ✅ ("+S.burn+" manches)":"")+' — 8 000 $<br><span class="mut">25 % d\'éviter une fuite, 3 manches · grade Passeur</span></button></div>'}
+    if(!pol){h+='<!--S:biz--><div class="card"><h3>🛒 Boutique</h3>'+'<button '+(S.burn>0||S.cash<2e3?"disabled":"")+' onclick="buyBurn()">📱 Téléphones jetables'+(S.burn>0?" ✅ ("+S.burn+" manches)":"")+' — 2 000 $<br><span class="mut">25 % d\'éviter une fuite, 3 manches</span></button></div>'}
     if(!pol&&rk<4){h+='<!--S:corr--><div class="card"><h3>💶 Corruption</h3><div class="mut">🔒 Réservé aux Parrains. Atteins le grade Parrain ('+money(RANKS[4].at)+') pour acheter la police.</div></div>'}
     if(!pol&&rk>=4){h+='<!--S:corr--><div class="card"><h3>💶 Corruption</h3><div class="mut">Il faut avoir les fonds. Si la chaleur dépasse 60, un contact peut tomber.</div>'+[["heat","💶 Graisser la patte","chaleur −30 · 200 000 $ (1 fois par manche)",S.paid||S.cash<2e5],["flic","👮 Policier corrompu"+(S.cops.flic?" ✅":""),"35 % de lever un barrage · 250 000 $ + 30 000 $/manche",S.cops.flic||S.cash<25e4],["comm","🎖️ Commissaire"+(S.cops.comm?" ✅":""),"70 % de lever un barrage, chaleur −15/manche · 1 200 000 $ + 100 000 $/manche",S.cops.comm||S.cash<12e5]].map(function(x){return'<button '+(x[3]?"disabled":"")+' onclick="bribe(\''+x[0]+'\')">'+x[1]+'<br><span class="mut">'+x[2]+'</span></button>'}).join("")+'</div>'}
     if(pol){var bt=function(k,l,d,off){return'<button '+(off||S.pb<{dna:12e4,fil:15e4,eco:2e5,inf:1e5,per:15e4,fin:18e4,tem:8e4,cam:12e4}[k]?"disabled":"")+' onclick="inv(\''+k+'\')">'+l+'<br><span class="mut">'+d+'</span></button>'};
@@ -677,9 +686,12 @@ addEventListener("touchmove",function(e){if(e.touches.length>1&&e.target.closest
 
 function betsLeft(){return S.bets&&S.bets.r===S.r?5-S.bets.n:5}
 var _render=render;render=function(){
- if(S){if(S.cash<0)S.cash=0;if(S.dirty>S.cash)S.dirty=S.cash;if(S.dirty<0)S.dirty=0;
+ if(S){if(S.cash<0)S.cash=0;if(S.side==="police"&&S.dirty>S.cash)S.dirty=S.cash;if(S.dirty<0)S.dirty=0;
   if(!S.over&&S.side!=="police"&&!S.jail&&!canTrade()&&!owned())S.over=true}
  _render()};
+// Argent sale dépensé dans du légal : il reste traçable
+function tracer(f){return function(){var r=f.apply(this,arguments);if(S&&S.side!=="police"){var m=Math.round(S.dirty-Math.max(0,S.cash));if(m>0){S.dirty-=m;S.trace=(S.trace||0)+m;S.log.unshift("🧾 "+money(m)+" d'argent sale dépensés : ça laisse des traces (contrôle financier possible).");render()}}return r}}
+buy=tracer(buy);buyBiz=tracer(buyBiz);upg=tracer(upg);safeUp=tracer(safeUp);
 render();
 </script>
 </body>
