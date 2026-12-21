@@ -85,11 +85,12 @@ details.more>.grid{padding:8px 8px 2px}
 <div id="app"></div>
 <script>
 var TIERS=[
-{r:[{n:"Rue",i:"🚶",w:3},{n:"Gare",i:"🚉",w:2},{n:"Boîte de nuit",i:"🎧",w:2},{n:"Cité",i:"🏘️",w:1},{n:"Ruelle",i:"🌃",w:1},{n:"Parc",i:"🌳",w:2},{n:"Centre commercial",i:"🛍️",w:3},{n:"Métro",i:"🚇",w:2}],i:[{n:"Clients habitués",d:"petits acheteurs fiables",m:1.6,b:.05},{n:"Revendeur du quartier",d:"correct, parfois mauvais payeur",m:1.75,b:.15},{n:"Soirée VIP",d:"paie très bien, risqué",m:2.1,b:.3}],z:[1,2,5]},
-{r:[{n:"Autoroute",i:"🛣️",w:3},{n:"Train",i:"🚆",w:2},{n:"Camionnette",i:"🚐",w:2},{n:"Frontière à pied",i:"🏔️",w:1},{n:"Chemin de campagne",i:"🌾",w:1},{n:"Bus de nuit",i:"🚌",w:2},{n:"Route nationale",i:"🚙",w:3},{n:"Covoiturage",i:"🚗",w:2}],i:[{n:"Marco",d:"fiable",m:1.1,b:.05},{n:"Samir",d:"correct",m:1.35,b:.15},{n:"Courtier du nord",d:"paie bien, peu sûr",m:1.6,b:.3}],z:[10,20,50]},
-{r:[{n:"Port",i:"⚓",w:3},{n:"Poids lourd",i:"🚛",w:2},{n:"Rivière",i:"🌊",w:2},{n:"Montagne",i:"⛰️",w:1},{n:"Sentier de contrebandier",i:"🥾",w:1},{n:"Ferry",i:"⛴️",w:3},{n:"Péniche",i:"🛶",w:2},{n:"Train de marchandises",i:"🚂",w:2}],i:[{n:"Grossiste régional",d:"fiable",m:1.05,b:.05},{n:"Importateur",d:"correct",m:1.3,b:.15},{n:"Le Don",d:"gros payeur, dangereux",m:1.7,b:.3}],z:[50,100,200]},
-{r:[{n:"Conteneurs",i:"🚢",w:3},{n:"Aéroport",i:"✈️",w:2},{n:"Voilier",i:"🛥️",w:2},{n:"Tunnel",i:"🕳️",w:1},{n:"Canal",i:"🚤",w:1},{n:"Fret ferroviaire",i:"🚂",w:2},{n:"Sous-traitant logistique",i:"📦",w:2},{n:"Port franc",i:"🏗️",w:3}],i:[{n:"Réseau européen",d:"fiable",m:1.1,b:.04},{n:"Cartel partenaire",d:"correct",m:1.4,b:.15},{n:"Banquier du cartel",d:"gros payeur, dangereux",m:1.8,b:.3}],z:[200,500,1000]},
-{r:[{n:"Cargo",i:"🚢",w:3},{n:"Jet privé",i:"🛩️",w:2},{n:"Hélicoptère",i:"🚁",w:2},{n:"Sous-marin",i:"🌊",w:1},{n:"Navire fantôme",i:"👻",w:1},{n:"Avion-cargo",i:"🛫",w:3},{n:"Yacht de luxe",i:"🛥️",w:2},{n:"Drone lourd",i:"🛸",w:2}],i:[{n:"Syndicat international",d:"fiable",m:1.15,b:.04},{n:"Cartel allié",d:"correct",m:1.5,b:.15},{n:"Famille alliée",d:"gros payeur, dangereux",m:1.9,b:.3}],z:[500,1000,2000]}];
+{r:[{n:"Rue",i:"🚶",w:3},{n:"Gare",i:"🚉",w:2},{n:"Boîte de nuit",i:"🎧",w:2},{n:"Cité",i:"🏘️",w:1},{n:"Ruelle",i:"🌃",w:1},{n:"Parc",i:"🌳",w:2},{n:"Centre commercial",i:"🛍️",w:3},{n:"Métro",i:"🚇",w:2}],i:[{n:"Clients habitués",d:"petits acheteurs fiables",m:1.6,b:.05},{n:"Revendeur du quartier",d:"correct, parfois mauvais payeur",m:1.75,b:.15},{n:"Soirée VIP",d:"paie très bien, risqué",m:2.1,b:.3},{n:"Étudiant de la fac",d:"petits volumes, discret",m:1.5,b:.04,w:.15},{n:"Commerçant complice",d:"paie correct, discret",m:1.7,b:.1,w:.2},{n:"Boss du quartier",d:"paie très bien, très risqué",m:2.2,b:.35,w:.6}],z:[1,2,5]},
+{r:[{n:"Autoroute",i:"🛣️",w:3},{n:"Train",i:"🚆",w:2},{n:"Camionnette",i:"🚐",w:2},{n:"Frontière à pied",i:"🏔️",w:1},{n:"Chemin de campagne",i:"🌾",w:1},{n:"Bus de nuit",i:"🚌",w:2},{n:"Route nationale",i:"🚙",w:3},{n:"Covoiturage",i:"🚗",w:2}],i:[{n:"Marco",d:"fiable",m:1.1,b:.05},{n:"Samir",d:"correct",m:1.35,b:.15},{n:"Courtier du nord",d:"paie bien, peu sûr",m:1.6,b:.3},{n:"Transporteur routier",d:"fiable, paie peu",m:1.15,b:.04,w:.15},{n:"Gérant de bar",d:"correct, un peu surveillé",m:1.4,b:.12,w:.35},{n:"Revendeur des Balkans",d:"paie bien, très risqué",m:1.7,b:.35,w:.5}],z:[10,20,50]},
+{r:[{n:"Port",i:"⚓",w:3},{n:"Poids lourd",i:"🚛",w:2},{n:"Rivière",i:"🌊",w:2},{n:"Montagne",i:"⛰️",w:1},{n:"Sentier de contrebandier",i:"🥾",w:1},{n:"Ferry",i:"⛴️",w:3},{n:"Péniche",i:"🛶",w:2},{n:"Train de marchandises",i:"🚂",w:2}],i:[{n:"Grossiste régional",d:"fiable",m:1.05,b:.05},{n:"Importateur",d:"correct",m:1.3,b:.15},{n:"Le Don",d:"gros payeur, dangereux",m:1.7,b:.3},{n:"Dockers du port",d:"fiables, paient peu",m:1.1,b:.05,w:.2},{n:"Courtier maritime",d:"correct, assez discret",m:1.35,b:.15,w:.3},{n:"Baron de la drogue",d:"paie très bien, dangereux",m:1.8,b:.35,w:.55}],z:[50,100,200]},
+{r:[{n:"Conteneurs",i:"🚢",w:3},{n:"Aéroport",i:"✈️",w:2},{n:"Voilier",i:"🛥️",w:2},{n:"Tunnel",i:"🕳️",w:1},{n:"Canal",i:"🚤",w:1},{n:"Fret ferroviaire",i:"🚂",w:2},{n:"Sous-traitant logistique",i:"📦",w:2},{n:"Port franc",i:"🏗️",w:3}],i:[{n:"Réseau européen",d:"fiable",m:1.1,b:.04},{n:"Cartel partenaire",d:"correct",m:1.4,b:.15},{n:"Banquier du cartel",d:"gros payeur, dangereux",m:1.8,b:.3},{n:"Banquier offshore",d:"fiable, paie peu",m:1.15,b:.04,w:.15},{n:"Réseau asiatique",d:"correct, bien organisé",m:1.45,b:.15,w:.35},{n:"Narco-État",d:"paie énorme, très dangereux",m:1.95,b:.35,w:.6}],z:[200,500,1000]},
+{r:[{n:"Cargo",i:"🚢",w:3},{n:"Jet privé",i:"🛩️",w:2},{n:"Hélicoptère",i:"🚁",w:2},{n:"Sous-marin",i:"🌊",w:1},{n:"Navire fantôme",i:"👻",w:1},{n:"Avion-cargo",i:"🛫",w:3},{n:"Yacht de luxe",i:"🛥️",w:2},{n:"Drone lourd",i:"🛸",w:2}],i:[{n:"Syndicat international",d:"fiable",m:1.15,b:.04},{n:"Cartel allié",d:"correct",m:1.5,b:.15},{n:"Famille alliée",d:"gros payeur, dangereux",m:1.9,b:.3},{n:"Cabinet d'avocats",d:"fiable, très discret",m:1.2,b:.04,w:.15},{n:"Haut fonctionnaire",d:"correct, mais risqué",m:1.55,b:.12,w:.4},{n:"Empire criminel mondial",d:"paie énorme, très dangereux",m:2.0,b:.35,w:.6}],z:[500,1000,2000]}];
+TIERS.forEach(function(t){t.i.forEach(function(x,k){if(x.w===undefined)x.w=[.25,.25,.5][k]})});
 var ROUTES=TIERS[0].r,INTER=TIERS[0].i;
 var PRODS=[{rk:0,n:"Cannabis",i:"🌿",buy:2000,sell:3500,st:8000},{rk:0,n:"MDMA",i:"💊",buy:8000,sell:14000,st:30000},{rk:1,n:"Héroïne",i:"🧪",buy:25000,sell:44000,st:90000},{rk:2,n:"Cocaïne",i:"❄️",buy:32000,sell:56000,st:80000}];
 //OLD_INTER=[{n:"Marco",d:"fiable",m:.95,b:.05,rk:0},{n:"Samir",d:"correct",m:1.1,b:.2,rk:1},{n:"Le Don",d:"gros payeur, dangereux",m:1.6,b:.4,rk:2}];
@@ -102,7 +103,11 @@ function money(x){return Math.round(x).toLocaleString("fr-FR")+" $"}
 function net(){var v=S.cash-(S.base||0);ASSETS.forEach(function(a){if(S.as[a.k])v+=a.c*.8});BIZ.forEach(function(a){if(S.biz[a.k])v+=a.c*.8});return v}
 function rank(){var n=net(),r=0;if(!(S.peak>=n))S.peak=n;RANKS.forEach(function(x,i){if(S.peak>=x.at)r=i});return r}
 var LADDER=[1,2,5,10,20,50,100,200,500,1000,2000];
-function sizes(){var m=Math.max.apply(null,TIERS[rank()].z);return LADDER.filter(function(k){return k<=m})}
+var QTY=[[.25,.5,1],[2,5,10],[20,50,100],[200,500,1000],[10,100,1000,10000,100000]];
+function sizes(){return QTY[rank()]}
+function fk(x){return x.toLocaleString("fr-FR",{maximumFractionDigits:2})}
+function qtyTxt(){var r=rank();return r>=4?"min 10 kg, sans limite":"max "+(QTY[r][QTY[r].length-1]>=1000?"1 tonne":fk(QTY[r][QTY[r].length-1])+" kg")}
+function selQ(v){var q=Math.floor(parseFloat(String(v).replace(",",".")));if(!isFinite(q)||q<10||rank()<4){S.sel.q=null;render();return}q=Math.min(q,1e9);var P=S.sel.p===null?null:PRODS[S.sel.p];if(P)q=Math.min(q,Math.floor(S.cash/P.buy));S.sel.q=q>=10?q:null;S.sel.s=null;render()}
 function canTrade(){return PRODS.some(function(P){return P.rk<=rank()&&P.buy*sizes()[0]<=S.cash})}
 var SAVE_V=1;
 function fresh(side){return{v:SAVE_V,side:side,r:1,cash:(side==="police"?100000:START),base:(side==="police"?75000:0),kg:0,val:0,lost:0,as:{},rk:0,crew:0,guards:0,heat:0,dirty:0,biz:{},burn:0,ev:0,pb:800000,inf:[],used:{},plan:null,intel:[],sample:false,acted:false,cops:{},riv:[{n:"Les Faucons",p:4,a:1},{n:"Clan Moreau",p:4,a:1}],sel:{r:[],i:null,s:null,p:null},hist:[0,0,0,0,0,0,0,0],st:{liv:0,sais:0,rec:0,cl:0},ach:{},arms:{},pm:[0,0,0,0],wm:[0,0,0,0],arr:0,log:[],over:false}}
@@ -120,26 +125,26 @@ function checkSave(o){
   if(!o.hist.every(function(x){return typeof x==="number"&&isFinite(x)}))o.hist=d.hist;while(o.hist.length<8)o.hist.push(0);o.hist.length=8;
   if(o.jail&&(typeof o.jail!=="object"||typeof o.jail.bail!=="number"||!isFinite(o.jail.bail)))delete o.jail;
   var ni=function(x,mx){return typeof x==="number"&&isFinite(x)&&x>=0&&x<mx&&Math.floor(x)===x};
-  if(o.plan&&!(ni(o.plan.route,4)&&ni(o.plan.inter,3)&&ni(o.plan.pi,PRODS.length)&&typeof o.plan.kg==="number"&&LADDER.indexOf(o.plan.kg)>=0))o.plan=null;
+  if(o.plan&&!(ni(o.plan.route,4)&&ni(o.plan.inter,3)&&ni(o.plan.pi,PRODS.length)&&typeof o.plan.kg==="number"&&isFinite(o.plan.kg)&&o.plan.kg>0))o.plan=null;
   if(!Array.isArray(o.sel.r)||o.sel.r.length>2||!o.sel.r.every(function(x){return ni(x,8)}))o.sel.r=[];
-  ["i","s","p"].forEach(function(k){var mx={i:3,s:LADDER.length,p:PRODS.length}[k];if(o.sel[k]!==null&&!ni(o.sel[k],mx))o.sel[k]=null});
+  ["i","s","p"].forEach(function(k){var mx={i:6,s:LADDER.length,p:PRODS.length}[k];if(o.sel[k]!==null&&!ni(o.sel[k],mx))o.sel[k]=null});
   o.inf=o.inf.filter(function(f){return f&&typeof f.n==="string"&&typeof f.rel==="number"&&isFinite(f.rel)}).slice(0,3);
   o.intel=o.intel.filter(function(x){return typeof x==="string"});
   o.log=o.log.filter(function(x){return typeof x==="string"}).slice(0,60);
-  ["liv","sais","rec","cl"].forEach(function(k){if(typeof o.st[k]!=="number"||!isFinite(o.st[k]))o.st[k]=0});Object.keys(o.ach).forEach(function(k){if(o.ach[k]!==1)delete o.ach[k]});o.riv=o.riv.slice(0,12);o.riv.forEach(function(v){if(typeof v.a!=="number")v.a=1;if(typeof v.f!=="number")delete v.f});
+  ["liv","sais","rec","cl"].forEach(function(k){if(typeof o.st[k]!=="number"||!isFinite(o.st[k]))o.st[k]=0});Object.keys(o.ach).forEach(function(k){if(o.ach[k]!==1)delete o.ach[k]});if(typeof o.sel.q!=="number"||!isFinite(o.sel.q)||o.sel.q<10)delete o.sel.q;o.riv=o.riv.slice(0,12);o.riv.forEach(function(v){if(typeof v.a!=="number")v.a=1;if(typeof v.f!=="number")delete v.f});
   o.pm=o.pm.length===4&&o.pm.every(function(x){return typeof x==="number"&&isFinite(x)})?o.pm:[0,0,0,0];
   o.wm=o.wm.length===4&&o.wm.every(function(x){return typeof x==="number"&&isFinite(x)})?o.wm:[0,0,0,0];
   Object.keys(o.arms).forEach(function(k){if(!o.arms[k]||!ARMS.some(function(a){return a.k===k}))delete o.arms[k]});
   o.rk=Math.max(0,Math.min(4,Math.round(o.rk)));
   o.v=SAVE_V;
   return o}
-function setTier(r){ROUTES=(S&&S.side==="police")?TIERS[r].r.slice(0,4):TIERS[r].r;INTER=TIERS[r].i}
+function setTier(r){ROUTES=(S&&S.side==="police")?TIERS[r].r.slice(0,4):TIERS[r].r;INTER=(S&&S.side==="police")?TIERS[r].i.slice(0,3):TIERS[r].i}
 function start(side){TAB="op";S=fresh(side);setTier(0);if(side==="police")mkplan();render()}
 function wpick(w){var t=w.reduce(function(a,b){return a+b},0),x=Math.random()*t;for(var i=0;i<w.length;i++){x-=w[i];if(x<=0)return i}return w.length-1}
 function selR(i){var max=S.side==="police"?2:1,a=S.sel.r,p=a.indexOf(i);if(p>=0)a.splice(p,1);else{if(a.length>=max)a.shift();a.push(i)}render()}
 function selI(i){S.sel.i=i;render()}
 function selP(i){S.sel.p=i;S.sel.s=null;render()}
-function selS(i){S.sel.s=i;render()}
+function selS(i){S.sel.s=i;S.sel.q=null;render()}
 function buy(k){var a=ASSETS.filter(function(x){return x.k===k})[0];if(S.cash<a.c||S.as[k])return;S.cash-=a.c;S.as[k]=1;S.log.unshift("🛒 Achat : <b>"+a.n+"</b> pour "+money(a.c)+".");render()}
 function hire(k){var g=k==="g",c=g?40000:10000;if(rank()<(g?2:1)||S.cash<c)return;S.cash-=c;if(g)S.guards++;else S.crew++;S.log.unshift("🕴️ Recrutement : <b>"+(g?"garde du corps":"homme de main")+"</b> ("+money(c)+").");render()}
 function RF(i){return{1:.3,2:.8,3:1.25}[ROUTES[i].w]||1}
@@ -206,12 +211,35 @@ function ACH(){return S.side==="police"?[
 function achRw(){return Math.round(8000*Math.pow(2.5,rank()))}
 function checkAch(){ACH().forEach(function(a){if(a.ok&&!S.ach[a.k]){S.ach[a.k]=1;var rw=achRw();if(S.side==="police")S.pb+=rw*2;else S.cash+=rw;S.log.unshift("🏅 Succès : <b>"+a.n+"</b> (+"+money(S.side==="police"?rw*2:rw)+(S.side==="police"?" de budget":"")+").")}})}
 function careerUI(){var G=S.side==="police",A=ACH(),n=A.filter(function(a){return S.ach[a.k]}).length,nx=A.filter(function(a){return!S.ach[a.k]})[0],L=G?
- ["Manches jouées : <b>"+(S.r-1)+"</b>","Saisies réussies : <b>"+S.st.sais+"</b> ("+S.kg+" kg · valeur rue "+money(S.val)+")","Dossier : <b>"+S.ev+" / 100</b> preuves","Trafiquants arrêtés : <b>"+S.arr+"</b>","Indics actifs : <b>"+S.inf.length+" / 3</b>"]:
+ ["Manches jouées : <b>"+(S.r-1)+"</b>","Saisies réussies : <b>"+S.st.sais+"</b> ("+fk(S.kg)+" kg · valeur rue "+money(S.val)+")","Dossier : <b>"+S.ev+" / 100</b> preuves","Trafiquants arrêtés : <b>"+S.arr+"</b>","Indics actifs : <b>"+S.inf.length+" / 3</b>"]:
  ["Manches jouées : <b>"+(S.r-1)+"</b>","Livraisons réussies : <b>"+S.st.liv+"</b>","Record sur un coup : <b>"+money(S.st.rec)+"</b>","Clans tombés : <b>"+S.st.cl+"</b>","Saisies subies : <b>"+S.st.sais+"</b> · arrestations : <b>"+S.arr+"</b>","Pertes cumulées : <b>"+money(S.lost)+"</b> · patrimoine : <b>"+money(net())+"</b>"];
  return acc('<div class="card"><h3>📊 Statistiques de carrière</h3><div>'+L.join("<br>")+'</div></div>',true)+acc('<div class="card"><h3>🏅 Succès ('+n+'/'+A.length+')</h3>'+A.map(function(a){return'<div>'+(S.ach[a.k]?"✅ ":"⬜ ")+a.n+'</div>'}).join("")+(nx?'<div class="mut" style="margin-top:8px">🎯 Prochain objectif : '+nx.n+' · récompense '+money(achRw()*(G?2:1))+(G?" de budget":"")+'</div>':'<div class="mut" style="margin-top:8px">🏆 Tous les succès sont débloqués !</div>')+'</div>',true)}
-function rivalRisk(){if(rank()<1)return 0;var q=1;S.riv.forEach(function(v){if(v.p>0)q*=1-rivHit(v)});return 1-q}
-function watchRisk(i){return(S.as.house?.8:1)*.3*[.25,.25,.5][i]*RISK[rank()]}
-function estOK(){var s=S.sel;if(s.r.length!==1||s.i===null)return 0;return(1-roadRisk(s.r[0]))*(1-rivalRisk())*(1-INTER[s.i].b)*(1-watchRisk(s.i))}
+var MPOS=[[60,58],[180,36],[300,58],[40,150],[320,150],[70,252],[180,276],[290,252]],MSEL=-1;
+function clanCol(v){for(var k=0;k<CLANS.length;k++)if(CLANS[k].n===v.n)return"hsl("+(k*47%360)+",65%,48%)";return"#888"}
+function mapSel(i){MSEL=i;render()}
+function mapUI(){var pol=S.side==="police",n=ROUTES.length,BC=["#2e9d5b","#e0a030","#d64545"],t=pol?"Touche un quartier pour y placer une patrouille (2 max).":"Touche un quartier pour voir ses risques et le choisir comme route.";
+  var v='<svg viewBox="0 0 360 310" style="width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--bd);border-radius:3px" role="img" aria-label="Carte de la ville">';
+  for(var gx=0;gx<8;gx++)for(var gy=0;gy<7;gy++)v+='<rect x="'+(gx*44+8)+'" y="'+(gy*44+6)+'" width="34" height="36" rx="3" fill="var(--sum)" opacity=".75"/>';
+  v+='<path d="M0 205 Q100 170 180 198 T360 186" fill="none" stroke="#4a90c2" stroke-width="16" opacity=".25"/>';
+  for(var i=0;i<n;i++){var b=pol?0:burnLvl(i);v+='<line x1="180" y1="150" x2="'+MPOS[i][0]+'" y2="'+MPOS[i][1]+'" stroke="'+(pol?"var(--bd)":BC[b])+'" stroke-width="'+(2+b)+'" '+(ROUTES[i].w===1?'stroke-dasharray="5 4"':"")+' opacity=".85"/>'}
+  v+='<circle cx="180" cy="150" r="17" fill="var(--acc)"/><text x="180" y="156" text-anchor="middle" font-size="17">🏠</text>';
+  for(var i=0;i<n;i++){var r=ROUTES[i],x=MPOS[i][0],y=MPOS[i][1],b=pol?0:burnLvl(i),o=owner(i),on=S.sel.r.indexOf(i)>=0;
+    v+='<g onclick="mapSel('+i+')" style="cursor:pointer">'+(MSEL===i?'<circle cx="'+x+'" cy="'+y+'" r="26" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="4 3"/>':"")+'<circle cx="'+x+'" cy="'+y+'" r="20" fill="var(--card)" stroke="'+(pol?(on?"var(--acc)":"var(--bd)"):BC[b])+'" stroke-width="3.5"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="19">'+r.i+'</text>'+
+      '<text x="'+x+'" y="'+(y+34)+'" text-anchor="middle" font-size="9" style="fill:var(--fg)">'+(r.n.length>15?r.n.slice(0,14)+"…":r.n)+'</text>'+
+      (!pol?'<circle cx="'+(x+15)+'" cy="'+(y-15)+'" r="6.5" fill="'+(o?clanCol(o):"var(--card)")+'" stroke="'+(o?"#fff":"var(--mut)")+'" stroke-width="1.5" '+(o?"":'stroke-dasharray="2 2"')+'/>':"")+
+      (on?'<text x="'+(x-16)+'" y="'+(y-11)+'" font-size="14">'+(pol?"🚔":"✅")+'</text>':"")+'</g>'}
+  v+='</svg>';
+  var h='<div class="card"><h3>🗺️ Carte de la ville</h3><div class="mut" style="margin-bottom:8px">'+t+(pol?"":" Contour : 🟢 propre · 🟠 repérée · 🔴 cramée. Pastille : clan qui tient le quartier.")+'</div>'+v+'</div>';
+  if(MSEL>=0&&MSEL<n){var r=ROUTES[MSEL],o=owner(MSEL),on=S.sel.r.indexOf(MSEL)>=0;
+    h+='<div class="card"><h3>'+r.i+' '+r.n+'</h3><div>'+{1:"🟢 Discrète · +10 % de frais",2:"🟡 Standard",3:"🔴 Surveillée · +10 % de gains"}[r.w]+'</div>'+
+    (pol?'<div class="mut">Les trafiquants évitent les quartiers où ils se sont déjà fait prendre.</div>':'<div>État : '+["✅ propre","👀 repérée","🔥 cramée"][burnLvl(MSEL)]+' · 🚔 barrage ~'+pct(roadRisk(MSEL))+'</div><div>'+(rank()<1?"🏳️ Pas encore de clans rivaux en ville.":o?'🏴 Territoire de <b>'+clanInfo(o).i+' '+o.n+'</b> (puissance '+o.p+') · attaque rivale ~'+pct(rivalRisk(MSEL)):'🏳️ Territoire libre : attaque rivale réduite à ~'+pct(rivalRisk(MSEL)))+'</div>')+
+    '<button class="go" style="margin-top:8px" onclick="selR('+MSEL+')">'+(on?(pol?"Retirer la patrouille":"Route choisie ✅ (retirer)"):(pol?"🚔 Placer une patrouille ici":"✅ Prendre cette route"))+'</button></div>'}
+  if(!pol&&rank()>=1){h+='<div class="card"><h3>🏴 Territoires des clans</h3>'+S.riv.slice(0,12).map(function(c,i){return'<div style="margin:3px 0">'+(c.p>0?'<span style="color:'+clanCol(c)+'">●</span> '+clanInfo(c).i+' '+c.n+' · '+(i<n?ROUTES[i].n:"périphérie"):'☠️ '+c.n+' · territoire libre')+'</div>'}).join("")+'<div class="mut" style="margin-top:6px">Un clan attaque surtout sur son territoire (×1,8) et moins ailleurs (×0,8). Quand un clan tombe, son quartier est libre jusqu\'à l\'arrivée d\'un nouveau clan.</div></div>'}
+  return h+'<button class="go" onclick="goTab(\'op\')">'+(pol?"➡️ Retour à l'opération":"➡️ Retour à la livraison")+'</button>'}
+function rivalRisk(r){if(rank()<1)return 0;var q=1;S.riv.forEach(function(v){if(v.p>0)q*=1-rivHit(v,r)});return 1-q}
+function watchRisk(i){return(S.as.house?.8:1)*.3*INTER[i].w*RISK[rank()]}
+function swSum(){return INTER.reduce(function(a,x){return a+x.w},0)}
+function estOK(){var s=S.sel;if(s.r.length!==1||s.i===null)return 0;return(1-roadRisk(s.r[0]))*(1-rivalRisk(s.r[0]))*(1-INTER[s.i].b)*(1-watchRisk(s.i))}
 function owned(){return ASSETS.some(function(a){return S.as[a.k]})||BIZ.some(function(b){return S.biz[b.k]})}
 function sell(t,k){var o=(t==="a"?ASSETS:BIZ).filter(function(x){return x.k===k})[0],h=t==="a"?S.as:S.biz;if(!o||!h[k])return;delete h[k];var g=Math.round(o.c*.8);S.cash+=g;S.log.unshift("💸 Vente : <b>"+o.n+"</b> pour "+money(g)+".");snd("pay");if(!canTrade()&&!owned())S.over=true;render()}
 function rescue(){if(canTrade()||!owned())return"";var h='<div class="card"><h3>💸 Tu es à sec</h3><div class="mut">Impossible d\'acheter de la marchandise. Vends un bien (80 % de sa valeur) pour repartir.</div>';
@@ -233,7 +261,8 @@ function secLvl(){var t=S.guards*2+S.crew;ARMS.forEach(function(a){if(S.arms&&S.
 function rivTier(v){var p=v.p;return p<=10?{n:"✊ Sans arme",b:0}:p<=25?{n:"🔫 Pistolets",b:1}:p<=50?{n:"🔫 Fusils d'assaut",b:4}:p<=75?{n:"🚙 Véhicules blindés",b:8}:{n:"💣 Arsenal lourd",b:12}}
 function rivLvl(v){return Math.round(v.p*.1*v.a)+rivTier(v).b}
 function actProb(k,v){var b={raid:.45,rep:.40,kid:.50,hit:.45}[k];return Math.max(.1,Math.min(.95,b+.035*(atkLvl()-rivLvl(v))))}
-function rivHit(v){var sc=rivSC();return Math.max(.02*sc,Math.min(.6,(.12*v.p/100*v.a-secLvl()*.03)*(S.war?.5:1)*sc))}
+function owner(i){var v=S.side!=="police"&&rank()>=1&&i<ROUTES.length?S.riv[i]:null;return v&&v.p>0?v:null}
+function rivHit(v,r){var sc=rivSC(),m=r===undefined?1:(owner(r)===v?1.8:.8);return Math.max(.02*sc*m,Math.min(.6,(.12*v.p/100*v.a-secLvl()*.03)*(S.war?.5:1)*sc*m))}
 function buyArm(k){var a=ARMS.filter(function(x){return x.k===k})[0];if(!a||S.arms[k]||rank()<a.rk||S.cash<a.c)return;var a0=atkLvl(),s0=secLvl();S.cash-=a.c;S.arms[k]=1;S.heat=Math.min(100,S.heat+5);S.log.unshift("🔫 Achat : <b>"+a.n+"</b> ("+money(a.c)+") : attaque niv. "+a0+" → "+atkLvl()+", sécurité niv. "+s0+" → "+secLvl()+", chaleur +5.");render()}
 function armsCard(){var h='<!--S:arms--><div class="card"><h3>🔫 Armement & niveaux</h3><div>⚔️ Attaque : niveau <b>'+atkLvl()+'</b> · 🛡️ Sécurité : niveau <b>'+secLvl()+'</b></div><div class="mut">Ta réussite contre un clan dépend de l\'écart entre ton niveau d\'attaque et son niveau d\'armement : chaque point d\'écart = 3,5 %. Chaque point de sécurité : −3 % de risque d\'attaque rivale. Homme de main : +2 attaque et +1 sécurité. Garde du corps : +1 attaque et +2 sécurité.</div><div class="grid">';
   ARMS.forEach(function(a){h+='<button '+(S.arms[a.k]||S.cash<a.c||a.rk>rank()?"disabled":"")+' onclick="buyArm(\''+a.k+'\')">'+a.n+(S.arms[a.k]?" ✅":"")+' — '+money(a.c)+'<br><span class="mut">'+a.t+(a.rk>rank()?" · grade "+RANKS[a.rk].n:"")+' · chaleur +5</span></button>'});
@@ -297,7 +326,7 @@ function cont(){try{var o=checkSave(JSON.parse(localStorage.getItem("pvt")));if(
 function logAll(){return S.log.length?'<div class="card log"><h3>📜 Journal ('+Math.min(S.log.length,60)+' derniers événements)</h3>'+S.log.slice(0,60).map(function(l){return"<div>"+l+"</div>"}).join("")+'</div>':'<div class="card"><div class="mut">Rien à signaler pour l\'instant.</div></div>'}
 function logc(){return S.log.length?'<div class="card log">'+S.log.slice(0,6).map(function(l){return"<div>"+l+"</div>"}).join("")+'</div>':""}
 function seen(rel){if(Math.random()<rel)return(S.plan.dec&&Math.random()<.5)?S.plan.fake:S.plan.route;return wpick([1,1,1,1])}
-function ready(){var s=S.sel;return S.side==="police"?s.r.length===2&&s.i!==null:s.r.length===1&&s.i!==null&&s.s!==null&&s.p!==null}
+function ready(){var s=S.sel;return S.side==="police"?s.r.length===2&&s.i!==null:s.r.length===1&&s.i!==null&&s.p!==null&&((s.q>0&&S.cash>=s.q*PRODS[s.p].buy)||(s.s!==null&&sizes()[s.s]!==undefined))}
 function aiSell(){ASSETS.concat(BIZ).forEach(function(o){var h=ASSETS.indexOf(o)>=0?S.as:S.biz;if(!canTrade()&&h[o.k]){delete h[o.k];S.cash+=Math.round(o.c*.8)}})}
 function aiBuy(){BIZ.forEach(function(b){if(!S.biz[b.k]&&b.rk<=rank()&&S.cash>=b.c*1.6){S.cash-=b.c;S.biz[b.k]=1}});if(rank()>=1&&S.burn<=0&&S.cash>=200000&&Math.random()<.4){S.cash-=8000;S.burn=3}ASSETS.forEach(function(a){if(!S.as[a.k]&&a.rk<=rank()&&S.cash>=a.c*1.6){S.cash-=a.c;S.as[a.k]=1;S.log.unshift("🛒 Les trafiquants s'offrent : <b>"+a.n+"</b>.")}})}
 function play(){
@@ -306,12 +335,12 @@ function play(){
     pat=S.sel.r.slice();watch=S.sel.i;
     route=S.plan.route;inter=S.plan.inter;pi=S.plan.pi;kg=S.plan.kg;if(S.plan.dec){S.cash-=100000;S.lost+=100000}
   }else{
-    route=S.sel.r[0];inter=S.sel.i;pi=S.sel.p;kg=z[S.sel.s];
+    route=S.sel.r[0];inter=S.sel.i;pi=S.sel.p;kg=S.sel.q>0?S.sel.q:z[S.sel.s];if(!(kg>0))return;
     var w=patW();pat=[];for(var q0=nPat(),q1=0;q1<q0;q1++){var j0=wpick(w);pat.push(j0);w[j0]=0}
-    watch=Math.random()<.3?wpick([1,1,2]):-1;
+    watch=Math.random()<.3*swSum()?wpick(INTER.map(function(x){return x.w})):-1;
   }
   S.hist=S.hist.map(function(x){return x*.9});S.hist[route]+=1;S.rv=0;
-  var P=PRODS[pi],R=ROUTES[route],I=INTER[inter],cost=kg*P.buy,line="Manche "+S.r+" : "+kg+" kg de "+P.n+" par "+R.n+" vers "+I.n+". ";
+  var P=PRODS[pi],R=ROUTES[route],I=INTER[inter],cost=kg*P.buy,line="Manche "+S.r+" : "+fk(kg)+" kg de "+P.n+" par "+R.n+" vers "+I.n+". ";
   S.cash-=cost;var toll=(!G&&R.w===1)?Math.round(cost*.1):0;if(toll){S.cash-=toll;line+="🧭 Route discrète : "+money(toll)+" de frais. "}var half=cost*(S.as.law?.3:.6),sx=S.as.law?" (l'avocat limite la casse)":"";
   if(!G){if(S.sel.d){S.cash-=100000;S.lost+=100000}
     if(Math.random()<Math.min(.3,.03*(S.crew+S.guards))&&pat.indexOf(route)<0){pat.push(route);line+="🐀 Une balance a vendu ton convoi : barrage sur ta route ! "}
@@ -319,14 +348,14 @@ function play(){
     if(S.burn>0&&pat.indexOf(route)>=0&&Math.random()<.25){pat.splice(pat.indexOf(route),1);line+="📱 Téléphones jetables : la fuite a été évitée. "}}
   if(!G&&pat.indexOf(route)>=0&&Math.random()<(S.cops.comm?.7:S.cops.flic?.35:0)){pat.splice(pat.indexOf(route),1);line+="🕴️ Ton contact t'a prévenu : le barrage s'est levé. "}
   var road=pat.indexOf(route)>=0,hj=null;if(road&&!G&&Math.random()>RISK[rank()]*RFx(route))road=false;
-  if(!G&&rank()>=1)S.riv.forEach(function(v){if(!hj&&v.p>0&&Math.random()<rivHit(v))hj=v});
+  if(!G&&rank()>=1)S.riv.forEach(function(v){if(!hj&&v.p>0&&Math.random()<rivHit(v,route))hj=v});
   if(road&&(S.as.car||S.as.scoot)&&Math.random()<.2){line+="🚗 Barrage semé ! ";road=false}
   if(road){S.kg+=kg;S.val+=kg*P.st;S.cash+=cost-half;S.lost+=half;
-    line+="<b class='"+(G?"good":"bad")+"'>Barrage : "+kg+" kg saisis (valeur rue "+money(kg*P.st)+"). Perte "+money(half)+sx+".</b>"+jail(kg*P.st)}
+    line+="<b class='"+(G?"good":"bad")+"'>Barrage : "+fk(kg)+" kg saisis (valeur rue "+money(kg*P.st)+"). Perte "+money(half)+sx+".</b>"+jail(kg*P.st)}
   else if(hj){S.lost+=cost*.7;S.cash+=cost*.3;line+="<b class='bad'>💥 "+hj.n+" attaque ton convoi : cargaison pillée, perte "+money(cost*.7)+" (tu récupères 30 %).</b>"}else if(Math.random()<I.b){S.lost+=cost;
     line+="<b class='"+(G?"good":"bad")+"'>"+I.n+" a trahi : marchandise volée, 0 $ reçu. Perte "+money(cost)+".</b>"}
   else if(watch===inter&&(G||Math.random()<RISK[rank()])&&!(S.as.house&&Math.random()<.2)){S.kg+=kg;S.val+=kg*P.st;S.cash+=cost-half;S.lost+=half;
-    line+="<b class='"+(G?"good":"bad")+"'>Livraison surveillée : "+kg+" kg saisis chez "+I.n+" ! Perte "+money(half)+sx+".</b>"+jail(kg*P.st)}
+    line+="<b class='"+(G?"good":"bad")+"'>Livraison surveillée : "+fk(kg)+" kg saisis chez "+I.n+" ! Perte "+money(half)+sx+".</b>"+jail(kg*P.st)}
   else{var pay=kg*P.sell*I.m*1.2*(R.w===3&&!G?1.1:1)*(1+.1*Math.min(3,S.riv.filter(function(v){return v.p<=0&&!v.rv}).length));S.cash+=pay;S.dirty+=pay;S.rv=pay;
     line+="<b class='"+(G?"bad":"good")+"'>Livré : "+money(pay)+" encaissés (bénéf. "+money(pay-cost)+").</b>"}
   if(!G&&burnLvl(route)===2)line+=" <span class='mut'>🔥 La route « "+R.n+" » est cramée : la police la connaît, change de chemin.</span>";else if(!G&&burnLvl(route)===1)line+=" <span class='mut'>👀 La route « "+R.n+" » commence à être repérée.</span>";
@@ -351,11 +380,11 @@ function play(){
   if(G&&!S.over)mkplan();
   if(!S.over){events(G);checkAch()}
   render()}
-var TAB="op",CL={},ROPEN=false;
+var TAB="op",CL={},ROPEN=false,IOPEN=false;
 function TG(e){CL[e.dataset.k]=!e.open}
 function accWrap(t,body,open,key){var k=(key||t.replace(/<[^>]+>/g,"").replace(/^\d+\.\s*/,"")).replace(/"/g,"");var op=CL[k]!==undefined?!CL[k]:open!==false;return'<details class="acc" data-k="'+k+'" ontoggle="TG(this)"'+(op?" open":"")+'><summary>'+t+'</summary><div class="body">'+body+'</div></details>'}
 function acc(html,open){var m=(html||"").match(/^<div class="card"><h3>([\s\S]*?)<\/h3>([\s\S]*)<\/div>$/);return m?accWrap(m[1],m[2],open):(html||"")}
-function tabsFor(){return S.side==="police"?[["op","⚔️ Opération"],["inv","🔎 Enquête"],["jr","📜 Journal"],["car","🏅 Carrière"]]:[["op","📦 Livraison"],["res","🕴️ Réseau"],["cl","😠 Clans"],["bq","🛒 Boutique"],["jr","📜 Journal"],["car","🏅 Carrière"]]}
+function tabsFor(){return S.side==="police"?[["op","⚔️ Opération"],["map","🗺️ Carte"],["inv","🔎 Enquête"],["jr","📜 Journal"],["car","🏅 Carrière"]]:[["op","📦 Livraison"],["map","🗺️ Carte"],["res","🕴️ Réseau"],["cl","😠 Clans"],["bq","🛒 Boutique"],["jr","📜 Journal"],["car","🏅 Carrière"]]}
 function sl(){return MUTE?"🔇 Son : coupé":"🔊 Son : activé"}
 function th(){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");r.setAttribute("data-theme",c==="dark"?"light":"dark")}
 function cm(){[].forEach.call(document.querySelectorAll(".mi.open"),function(x){x.classList.remove("open")})}
@@ -374,7 +403,7 @@ function hdr(tabs){var e=document.getElementById("hdr");
   var menus="";
   if(tabs){
     var L={};tabsFor().forEach(function(t){L[t[0]]=t[1]});
-    var groups=pol?[["⚔️ Opérations",["op"]],["🔎 Enquête",["inv"]],["📜 Suivi",["jr","car"]]]:[["📦 Opérations",["op","cl"]],["🕴️ Organisation",["res","bq"]],["📜 Suivi",["jr","car"]]];
+    var groups=pol?[["⚔️ Opérations",["op","map"]],["🔎 Enquête",["inv"]],["📜 Suivi",["jr","car"]]]:[["📦 Opérations",["op","map","cl"]],["🕴️ Organisation",["res","bq"]],["📜 Suivi",["jr","car"]]];
     groups.forEach(function(g){var on=g[1].indexOf(TAB)>=0;
       if(g[1].length===1)menus+='<div class="mi'+(on?' on':'')+'"><button class="direct" onclick="goTab(\''+g[1][0]+'\')">'+L[g[1][0]]+'</button></div>';
       else menus+='<div class="mi'+(on?' on':'')+'"><button class="mt" onclick="tm(event,this)">'+g[0]+'<i>▼</i></button><div class="dd">'+g[1].map(function(k){return'<button class="'+(TAB===k?'on':'')+'" onclick="goTab(\''+k+'\')">'+L[k]+'</button>'}).join("")+'</div></div>'});
@@ -396,7 +425,7 @@ function render(){
   '<div>👤 Grade : <b>'+RANKS[rk].n+'</b>'+(rk<4?' <span class="mut">→ '+nx.n+' à '+money(nx.at)+'</span>':' <span class="mut">👑 prends ta retraite quand tu veux pour gagner</span>')+'</div><div class="bar"><i style="width:'+Math.max(0,Math.min(100,pr))+'%"></i></div>'+
   '<div>💰 Caisse : <b>'+money(S.cash)+'</b> · Patrimoine : '+money(net())+'</div>'+
   '<div class="mut">'+ASSETS.map(function(x){return(S.as[x.k]?"✅ ":"▫️ ")+x.n}).join(" · ")+'</div>'+
-  '<div class="mut">🚔 Saisi : '+S.kg+' kg · valeur rue '+money(S.val)+' · pertes '+money(S.lost)+' · 🔒 arrestations : '+S.arr+'</div></div>';
+  '<div class="mut">🚔 Saisi : '+fk(S.kg)+' kg · valeur rue '+money(S.val)+' · pertes '+money(S.lost)+' · 🔒 arrestations : '+S.arr+'</div></div>';
   if(!S.over&&S.jail){var jb=S.jail.bail;h+=logc()+'<div class="card"><h2 style="margin:0 0 6px">🔒 En garde à vue</h2><div class="mut">Casier : '+S.arr+' arrestation'+(S.arr>1?'s':'')+' · chaque récidive fait grimper la caution.</div><br><button class="go" '+(S.cash<jb?"disabled":"")+' onclick="payBail()">💶 Payer la caution : '+money(jb)+'</button><button onclick="serve()">⛓️ Purger une manche en cellule<br><span class="mut">gratuit, mais tu perds un tour</span></button></div>';save();a.innerHTML=h;return}
   if(!S.over){var h0=(pol?"":rescue())+(!pol&&rk>=4?'<div class="card"><button class="go" onclick="retire()">👑 Prendre ma retraite de Parrain<br><span class="mut">termine la partie sur une victoire</span></button></div>':"");h="";
     if(!pol){h+='<!--S:shop--><div class="card"><h3>🛒 Boutique</h3>';ASSETS.forEach(function(x){h+='<button '+(S.as[x.k]||S.cash<x.c||x.rk>rk?"disabled":"")+' onclick="buy(\''+x.k+'\')">'+x.n+' — '+money(x.c)+'<br><span class="mut">'+x.d+(x.rk>rk?" · grade "+RANKS[x.rk].n:"")+'</span></button>'});h+='</div>'}
@@ -418,11 +447,13 @@ function render(){
     ROUTES.forEach(function(r,i){if(i<4)h+=rb(r,i)});
     if(ROUTES.length>4){var xo=ROPEN||S.sel.r.some(function(x){return x>=4}),xb="";ROUTES.forEach(function(r,i){if(i>=4)xb+=rb(r,i)});h+='</div><details class="more" ontoggle="ROPEN=this.open"'+(xo?" open":"")+'><summary>➕ Autres chemins ('+(ROUTES.length-4)+')</summary><div class="grid">'+xb+'</div></details><div>'}
     h+='</div><h3>'+(n++)+(pol?". Surveille un intermédiaire":". Livre à un intermédiaire")+'</h3>';
-    INTER.forEach(function(x,i){var lock=!pol&&rk<x.rk;h+='<button '+(lock?"disabled":"")+' class="'+(S.sel.i===i?"sel":"")+'" onclick="selI('+i+')">🤝 '+x.n+' <span class="mut">· '+(lock?"réservé au grade "+RANKS[x.rk].n:x.d+' · paie ×'+x.m+' le prix de gros · trahison '+Math.round(x.b*100)+'%'+(pol?'':' · surveillance ~'+pct(watchRisk(i))))+'</span></button>'});
-    if(!pol){h+='<h3>'+(n++)+'. Quantité</h3><div class="grid">';
+    var ib=function(x,i){var lock=!pol&&rk<x.rk;return'<button '+(lock?"disabled":"")+' class="'+(S.sel.i===i?"sel":"")+'" onclick="selI('+i+')">🤝 '+x.n+' <span class="mut">· '+(lock?"réservé au grade "+RANKS[x.rk].n:x.d+' · paie ×'+x.m+' le prix de gros · trahison '+Math.round(x.b*100)+'%'+(pol?'':' · surveillance ~'+pct(watchRisk(i))))+'</span></button>'};
+    INTER.forEach(function(x,i){if(i<3)h+=ib(x,i)});
+    if(INTER.length>3){var io=IOPEN||S.sel.i>=3,ix="";INTER.forEach(function(x,i){if(i>=3)ix+=ib(x,i)});h+='<details class="more" ontoggle="IOPEN=this.open"'+(io?" open":"")+'><summary>➕ Autres intermédiaires ('+(INTER.length-3)+')</summary><div style="padding:8px 8px 2px">'+ix+'</div></details>'}
+    if(!pol){h+='<h3>'+(n++)+'. Quantité <span class="mut">('+qtyTxt()+')</span></h3><div class="grid">';
       var P2=S.sel.p===null?null:PRODS[S.sel.p];
-      sizes().forEach(function(k,i){var c=P2?k*P2.buy:0;h+='<button '+(!P2||S.cash<c?"disabled":"")+' class="'+(S.sel.s===i?"sel":"")+'" onclick="selS('+i+')">'+k+' kg<br><span class="mut">'+(P2?money(c):"choisis un produit")+'</span></button>'});
-      h+='</div>'+(rk>=2?'<button class="'+(S.sel.d?"sel":"")+'" onclick="S.sel.d=!S.sel.d;render()">🎭 Convoi leurre <span class="mut">100 000 $ · détourne une patrouille</span></button>':'')}
+      sizes().forEach(function(k,i){var c=P2?k*P2.buy:0;h+='<button '+(!P2||S.cash<c?"disabled":"")+' class="'+(S.sel.s===i?"sel":"")+'" onclick="selS('+i+')">'+fk(k)+' kg<br><span class="mut">'+(P2?money(c):"choisis un produit")+'</span></button>'});
+      h+='</div>'+(rk>=4?'<div style="margin:6px 0"><span class="mut">Quantité libre (minimum 10 kg, aucune limite sauf ta caisse) :</span><input type="number" min="10" step="10" inputmode="numeric" placeholder="ex. 2500" value="'+(S.sel.q||"")+'" onchange="selQ(this.value)" style="width:100%;font:inherit;padding:8px;margin-top:4px;border:1px solid var(--bd);border-radius:3px;background:var(--card);color:var(--fg)">'+(S.sel.q>0&&P2?'<div class="mut" style="margin-top:4px">'+fk(S.sel.q)+' kg = '+money(S.sel.q*P2.buy)+'</div>':'')+'</div>':'')+(rk>=2?'<button class="'+(S.sel.d?"sel":"")+'" onclick="S.sel.d=!S.sel.d;render()">🎭 Convoi leurre <span class="mut">100 000 $ · détourne une patrouille</span></button>':'')}
     h+='<!--S:go--><button class="go" '+(ready()?"":"disabled")+' onclick="play()">'+(pol?"Lancer l'opération":"Lancer la livraison"+(ready()?" · réussite estimée ~"+pct(estOK()):""))+'</button></div>';
     var pt={},sp=sec.split(/<!--S:(\w+)-->/);for(var q=1;q<sp.length;q+=2)pt[sp[q]]=sp[q+1];
     var last=S.log[0]?'<div class="card last"><div class="log">'+S.log.slice(0,3).map(function(l){return"<div>"+l+"</div>"}).join("")+'</div></div>':'',tl=tabsFor();
@@ -434,6 +465,7 @@ function render(){
     else if(TAB==="cl")bd=clansUI(pt.cl);
     else if(TAB==="jr")bd=logAll();
     else if(TAB==="car")bd=careerUI();
+    else if(TAB==="map")bd=mapUI();
     else if(TAB==="bq")bd=acc(pt.shop,true)+acc(pt.biz,true)+acc(pt.corr,rk>=4);
     else bd=stat+logc();
     h=bd;
